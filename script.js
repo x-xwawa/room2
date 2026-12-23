@@ -65,6 +65,56 @@ document.addEventListener("DOMContentLoaded", () => {
     ".pc-sidebar"
   );
 
+    /* =========================================
+     虹色の文字を途切れずに流す
+  ========================================= */
+
+  function updateMarquees() {
+
+    document.querySelectorAll(".marquee").forEach(marquee => {
+
+      const track = marquee.querySelector(".marquee-track");
+
+      if (!track) return;
+
+      const original = track.querySelector(".rainbow-text");
+
+      if (!original) return;
+
+      const textWidth = original.getBoundingClientRect().width;
+
+      if (textWidth <= 0) return;
+
+      const count = Math.max(
+        2,
+        Math.ceil(marquee.clientWidth / textWidth) + 1
+      );
+
+      const total = count * 2;
+
+      if (track.children.length === total) return;
+
+      track.replaceChildren(original);
+
+      for (let i = 1; i < total; i++) {
+
+        const clone = original.cloneNode(true);
+
+        clone.setAttribute("aria-hidden", "true");
+
+        track.appendChild(clone);
+
+      }
+
+    });
+
+  }
+
+  updateMarquees();
+
+  document.fonts.ready.then(updateMarquees);
+
+  window.addEventListener("resize", updateMarquees);
 
   /* =========================================
      スマホ判定
