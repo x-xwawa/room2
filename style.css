@@ -497,7 +497,7 @@ button:focus-visible {
   position: absolute;
 
   top: -4px;
-  left: 60%;
+  left: 63%;
 
   width: 10%;
 
@@ -1765,3 +1765,4 @@ button:focus-visible {
     font-size: 5.5vw;
   }
 }
+
