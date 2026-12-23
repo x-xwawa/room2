@@ -959,6 +959,104 @@ track.appendChild(original);
      スマホ：指
   ========================================= */
 
+    /* =========================================
+     Error!・Triviaのランダムメッセージ
+  ========================================= */
+
+  const errorMessages = [
+
+    {
+      text: "もっとカルシウムを摂ろう",
+      emoji: "emousa14.gif"
+    },
+
+    {
+      text: "タンパク質がたりてない！",
+      emoji: "emousa7.gif"
+    },
+
+    {
+      text: "さむいね。あったかくしようね",
+      emoji: "emousa26.gif"
+    },
+
+    {
+      text: "そのイライラ、鉄分不足なのかも",
+      emoji: "emousa25.gif"
+    }
+
+  ];
+
+
+  const triviaMessages = [
+
+    {
+      text: "タコの心臓は3つある",
+      emoji: ""
+    },
+
+    {
+      text: "ゴリラはB型が多いらしい",
+      emoji: "emousa24.gif"
+    },
+
+    {
+      text: "ウォンバットのうんちは四角いらしい",
+      emoji: "emousa5.gif"
+    },
+
+    {
+      text: "ジャガイモとトマトはナス科なんだって",
+      emoji: "emousa17.gif"
+    }
+
+  ];
+
+
+  // ランダムで文章と絵文字を選ぶ
+
+  function setRandomMessage(windowId, messages) {
+
+    const body = document.querySelector(
+      "#" + windowId + " .floating-window-body"
+    );
+
+    if (!body) return;
+
+    const selected = messages[
+      Math.floor(Math.random() * messages.length)
+    ];
+
+    body.textContent = selected.text;
+
+    if (selected.emoji) {
+
+      const image = document.createElement("img");
+
+      image.className = "emoji";
+
+      image.src =
+        "images/emoji/" + selected.emoji;
+
+      image.alt = "";
+
+      body.appendChild(
+        document.createTextNode(" ")
+      );
+
+      body.appendChild(image);
+
+    }
+
+  }
+
+
+  // それぞれのウィンドウに反映する
+
+  setRandomMessage("error-window", errorMessages);
+
+  setRandomMessage("trivia-window", triviaMessages);
+
   const floatingWindows =
     document.querySelectorAll(
       ".floating-window"
