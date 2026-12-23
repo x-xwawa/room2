@@ -225,7 +225,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (track.children.length === total) return;
 
-      track.replaceChildren(original);
+     while (track.firstChild) {
+  track.removeChild(track.firstChild);
+}
+
+track.appendChild(original); 
 
       for (let i = 1; i < total; i++) {
 
@@ -241,12 +245,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  updateMarquees();
+   // 虹色の文字の処理
+  function safeUpdateMarquees() {
+    try {
+      updateMarquees();
+    } catch (error) {
+      console.error("Marquee error:", error);
+    }
+  }
 
-  document.fonts.ready.then(updateMarquees);
+  safeUpdateMarquees();
 
-  window.addEventListener("resize", updateMarquees);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(safeUpdateMarquees);
+  }
 
+  window.addEventListener("resize", safeUpdateMarquees);
+
+  // 訪問者カウンター
   updateVisitorCount();
 
   /* =========================================
@@ -1374,4 +1390,3 @@ document.addEventListener("DOMContentLoaded", () => {
   updateScrollLock();
 
 });
-
