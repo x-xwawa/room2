@@ -782,10 +782,10 @@ button:focus-visible {
 /* PC版：Error! の初期位置 */
 
 .error-window {
-  left: 7%;
-  bottom: 28px;
+  left: 10%;
+  bottom: 24px;
+  z-index: 6;
 }
-
 
 /* PC版：Trivia の初期位置 */
 
