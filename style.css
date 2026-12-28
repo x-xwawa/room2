@@ -1796,3 +1796,15 @@ button:focus-visible {
     3px 5px 6px rgba(110, 75, 220, 0.25)
   );
 }
+
+/* =========================================
+   PC版のみ：瑞希ちゃんの位置調整
+========================================= */
+
+@media (min-width: 769px) {
+  .profile-window .profile-illust img {
+    right: 3%;
+    bottom: -12%;
+    width: 39%;
+  }
+}
