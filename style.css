@@ -1808,3 +1808,76 @@ button:focus-visible {
     width: 39%;
   }
 }
+
+/* =========================================
+   まぐろのイラスト・キャプション
+========================================= */
+
+.maguro-object {
+  position: absolute;
+
+  top: 48%;
+  left: 14%;
+
+  width: 10%;
+
+  z-index: 3;
+
+  text-align: center;
+  pointer-events: none;
+}
+
+/* まぐろのイラスト */
+
+.maguro-object img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  filter: drop-shadow(
+    3px 5px 6px rgba(110, 75, 220, 0.25)
+  );
+}
+
+/* まぐろの下の文字 */
+
+.maguro-caption {
+  margin-top: 4px;
+
+  font-size: clamp(8px, 0.65vw, 12px);
+
+  color: #888888;
+
+  white-space: nowrap;
+
+  text-shadow: 1px 1px 3px #bcb1dc;
+}
+
+
+/* =========================================
+   スマホ版：まぐろの位置調整
+========================================= */
+
+@media (max-width: 768px) {
+
+  .maguro-object {
+    top: 48%;
+    left: 4%;
+
+    width: 22%;
+  }
+
+  .maguro-object img {
+    filter: drop-shadow(
+      3px 4px 6px rgba(110, 75, 220, 0.25)
+    );
+  }
+
+  .maguro-caption {
+    margin-top: 1vw;
+
+    font-size: 1.9vw;
+  }
+
+}
