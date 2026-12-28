@@ -1803,7 +1803,7 @@ button:focus-visible {
 
 @media (min-width: 769px) {
   .profile-window .profile-illust img {
-    right: 3%;
+    right: -28%;
     bottom: -12%;
     width: 39%;
   }
