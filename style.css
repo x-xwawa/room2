@@ -1854,7 +1854,6 @@ button:focus-visible {
   text-shadow: 1px 1px 3px #bcb1dc;
 }
 
-
 /* =========================================
    スマホ版：まぐろの位置調整
 ========================================= */
@@ -1862,8 +1861,8 @@ button:focus-visible {
 @media (max-width: 768px) {
 
   .maguro-object {
-    top: 48%;
-    left: 4%;
+    top: 46%;
+    left: 5%;
 
     width: 22%;
   }
@@ -1874,10 +1873,18 @@ button:focus-visible {
     );
   }
 
-  .maguro-caption {
-    margin-top: 1vw;
+  .maguro-object .maguro-caption {
+    margin-top: 0;
 
-    font-size: 1.9vw;
+    font-size: 1.9vw !important;
+    color: #888888 !important;
+
+    text-align: center;
+    white-space: nowrap !important;
+
+    line-height: 1.2;
+
+    text-shadow: 1px 1px 3px #bcb1dc;
   }
 
 }
