@@ -1770,7 +1770,11 @@ button:focus-visible {
    瑞希ちゃんのイラスト配置
 ========================================= */
 
-.profile-illust img {
+.profile-window {
+  position: relative;
+}
+
+.profile-window .profile-illust img {
   position: absolute;
 
   right: 4%;
@@ -1781,6 +1785,9 @@ button:focus-visible {
 
   max-width: none;
   max-height: none;
+
+  margin: 0;
+  display: block;
 
   z-index: 3;
   pointer-events: none;
