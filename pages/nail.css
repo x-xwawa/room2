@@ -1,0 +1,100 @@
+/* ==============================
+   ページ全体
+============================== */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #ebe5fa;
+}
+
+
+/* ==============================
+   固定する水玉背景
+============================== */
+
+.nail-background {
+    position: fixed;
+    inset: 0;
+
+    background-image: url("../images/nail/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* ==============================
+   中央のネイルギャラリー
+============================== */
+
+.nail-gallery {
+    position: relative;
+
+    width: 52%;
+    height: 100vh;
+    height: 100dvh;
+
+    margin: 0 auto;
+
+    background-color: #ffffff;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+
+/* スクロールバーを非表示 */
+
+.nail-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ==============================
+   ネイル写真
+============================== */
+
+.nail-gallery img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==============================
+   PC版
+============================== */
+
+@media (min-width: 769px) {
+    .nail-gallery {
+        width: 52%;
+        max-width: 600px;
+    }
+}
+
+
+/* ==============================
+   スマホ版
+============================== */
+
+@media (max-width: 768px) {
+    .nail-gallery {
+        width: 52%;
+    }
+}
