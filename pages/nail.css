@@ -119,3 +119,32 @@ body {
   }
 
 }
+
+/* =========================================
+   ネイルページ：ぼかし解除の演出
+   PC・スマホ共通
+========================================= */
+
+body {
+  animation: nail-blur-in 0.8s ease-out both;
+}
+
+@keyframes nail-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* アニメーションを減らす設定への配慮 */
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+}
