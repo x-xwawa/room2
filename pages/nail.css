@@ -98,3 +98,24 @@ body {
         width: 52%;
     }
 }
+
+/* =========================================
+   PC版：ネイルページ専用の表示調整
+========================================= */
+
+@media (min-width: 769px) {
+
+  .nail-background {
+    background-image: url("../images/background/dots_pc.png");
+
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: repeat-y;
+  }
+
+  .nail-gallery {
+    width: 26%;
+    max-width: none;
+  }
+
+}
