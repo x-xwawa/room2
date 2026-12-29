@@ -562,7 +562,6 @@ track.appendChild(original);
 
     return (
 
-      pathname.endsWith("/pages/nail.html") ||
 
       pathname.endsWith("/pages/omikuji.html")
 
